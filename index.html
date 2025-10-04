@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>happy boyfriend day 🎉</title>
+  <style>
+    :root{
+      --bg:#6D9BBD;
+      --card:#10222E;
+      --accent:#6D9BBD;
+      --muted:#d9e3ea;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:var(--bg);color:white;display:grid;place-items:center;padding:20px}
+    .card{width:100%;max-width:900px;background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(2,6,23,0.4);position:relative;overflow:hidden}
+    h1{margin:0;font-size:clamp(28px,4vw,48px);letter-spacing:-0.02em;text-transform:lowercase;color:var(--muted)}
+    p.lead{color:var(--muted);margin-top:8px;margin-bottom:18px}
+    .controls{display:flex;gap:12px;flex-wrap:wrap}
+    input[type=text]{background:transparent;border:1px solid rgba(255,255,255,0.15);padding:10px 12px;border-radius:10px;color:white;min-width:180px}
+    button{background:var(--accent);border:0;padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer;color:white}
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--muted)}
+    .center{display:flex;gap:18px;align-items:center}
+    #canvasConfetti{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+    .message{margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));min-height:180px;display:flex;align-items:center;justify-content:center;font-size:18px;text-align:center;line-height:1.5}
+    .photo{margin-top:20px;display:none;justify-content:center}
+    .photo img{max-width:250px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.3)}
+    .note{font-size:13px;color:var(--muted);margin-top:12px}
+    .download{position:absolute;right:18px;top:18px;background:transparent;border:0;color:rgba(255,255,255,0.7);cursor:pointer}
+    footer{margin-top:14px;color:var(--muted);font-size:12px}
+    @media (max-width:540px){.center{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <button class="download secondary" id="downloadBtn">download .html</button>
+    <canvas id="canvasConfetti"></canvas>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div>
+        <h1 id="title">happy boyfriend day</h1>
+        <p class="lead">click surprise to reveal the note & playlist 🎶</p>
+      </div>
+      <div class="center">
+        <input id="nameInput" type="text" placeholder="put your name" />
+        <button id="surpriseBtn">surprise!</button>
+      </div>
+    </div>
+
+    <div class="message" id="message">press surprise to start the celebration ✨</div>
+
+    <div class="photo" id="photo">
+      <img src="Screenshot 2025-10-03 at 10.35.59 PM.png" id="photoImg" alt="our photo"/>
+    </div>
+
+    <footer>made by ur anu hahahah</footer>
+  </div>
+
+  <script>
+    // confetti
+    const canvas = document.getElementById('canvasConfetti');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+    new ResizeObserver(resize).observe(canvas.parentElement);
+
+    function random(min,max){return Math.random()*(max-min)+min}
+
+    class Particle{
+      constructor(){this.reset()}
+      reset(){this.x=random(0,W);this.y=random(-20,H/2);this.vx=random(-1.5,1.5);this.vy=random(1,4);this.size=random(6,14);this.life=random(60,140);this.tick=0;this.color=['#6D9BBD','#ffffff','#94a3b8'][Math.floor(Math.random()*3)]}
+      step(){this.x+=this.vx;this.y+=this.vy;this.vy+=0.02;this.tick++;if(this.tick>this.life)this.reset()}
+      draw(){ctx.beginPath();ctx.fillStyle=this.color;ctx.fillRect(this.x,this.y,this.size,this.size*0.6)}
+    }
+
+    const particles = []
+    for(let i=0;i<80;i++)particles.push(new Particle())
+    let running=false;
+    function frame(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.step();p.draw()});if(running)requestAnimationFrame(frame)}
+
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const nameInput = document.getElementById('nameInput');
+    const messageEl = document.getElementById('message');
+    const title = document.getElementById('title');
+    const photoDiv = document.getElementById('photo');
+    const photoImg = document.getElementById('photoImg');
+
+    surpriseBtn.addEventListener('click',()=>{
+      const name = nameInput.value.trim();
+      title.textContent = 'happy boyfriend day' + (name?(' — '+name):'')
+      messageEl.innerHTML = `<div><h2 style="margin:0 0 8px 0;font-size:22px;color:white">hello saku baby i love you so much</h2><p style="color:var(--muted);font-size:16px;">happy national boyfriend day my baby i love you so much its literally almost a year of u being my absolute world and as much as i complain i really love u so much (even though yk my secret now please dont stop taking me seriously though i need to be scary and intimidating) but i really love u no matter how many things i say when im mad to piss u off, im so glad to have someone to talk to, to laugh with, and hang out with, every memory i share with you is so precious like our pictures, games, and just even the talks we have, i enjoy every aspect of our realtionship and i love how understanding u are to me and my constant tantrums i can be a lot yet u allow me to and always top tier glaze me which as nonchalant i am i really love and appreciate so thank you my baby i love u and ur cute smile, laugh, and when u act like an absolute child, although i hate when i mock my voice </3 but its ok i still love u for it</p><br><a href="https://open.spotify.com/playlist/3BaiolM2BRuKIHHgF8onTb?si=2a0e0e2c477741c4&pt=5494d8564f164baa0ba29f6b8a99b57a" target="_blank" style="display:inline-block;margin-top:12px;background:#ffffff10;color:white;padding:8px 12px;border-radius:8px;text-decoration:none">🎶 open our playlist</a></div>`
+      running=true;frame();
+      // show photo if added
+      if(photoImg.src && photoImg.src!==''){
+        photoDiv.style.display='flex';
+      }
+    })
+
+    // download functionality
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const blob = new Blob([document.documentElement.outerHTML],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='happy-boyfriend-day.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    })
+
+    nameInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'){surpriseBtn.click()}})
+    window.addEventListener('blur',()=>running=false);
+  </script>
+</body>
+</html>
